@@ -451,15 +451,15 @@
 
   /* --- coming soon / launch landing (phase 01, and coming-soon.html) --- */
   V.soon = () => `
-    <section class="cs" data-cs>
-      <div class="cs__bg"><img src="img/e/c-soon.jpg" alt="A woman in profile caught by a single flash"></div>
+    <section class="cs cs--sun" data-cs>
+      <div class="cs__bg"><img src="img/e/c-soon-sun.jpg" alt="A woman in a visor and headphones stretching against a sunlit white wall"></div>
       <div class="cs__top"><span>A label by Flowhouse</span><span>Drop 001 · The Uniform</span></div>
       <div class="cs__main">
         <div class="cs__wm"><span class="t-xxl">FLWSPORT</span></div>
+        <div class="cs__ph" aria-hidden="true"><img src="img/e/c-soon-sun.jpg" alt=""></div>
         <div class="cs__panel">
           <h1 class="t-l">Good things <em>are coming.</em></h1>
-          <p class="lede">${B.tagline} Drop 001: The Uniform arrives in March 2027. Sign up for first access, the presale and a look at the collection before anyone else.</p>
-          <div class="count" data-count="${D.launch}"></div>
+          <p class="lede">${B.tagline} Something is taking shape. Leave your details and you'll hear first, before anyone else sees it.</p>
           <div class="tabs" data-tabs><button class="is-on" data-tab="email">Email</button><button data-tab="sms">Text</button></div>
           <form class="form" data-signup="soon" data-mode="email" novalidate>
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -470,18 +470,17 @@
           </form>
         </div>
       </div>
-      <div class="cs__foot"><span>${B.philosophy}</span><span>Launch · ${fmtDate(D.launch, { month: 'long', day: 'numeric', year: 'numeric' })}</span><a href="${B.igUrl}" target="_blank" rel="noopener">@${B.ig}</a><a href="https://flowhouserb.com" target="_blank" rel="noopener">Flowhouse ↗</a></div>
+      <div class="cs__foot"><span>${B.philosophy}</span><span>Soon.</span><a href="${B.igUrl}" target="_blank" rel="noopener">@${B.ig}</a><a href="https://flowhouserb.com" target="_blank" rel="noopener">Flowhouse ↗</a></div>
     </section>
     <section class="cs2">
       <div class="cs2__h"><span class="ey mute">Drop 001</span><h2 class="t-xxl" style="margin-top:16px">The <em>Uniform.</em></h2></div>
-      <div class="cs2__p"><p class="lede">Ten pieces in Onyx, Bone, Oxblood and Ballet. They're made to wear to class, to dinner and everywhere in between. It's a small first run, and Flowhouse members get the first window.</p></div>
+      <div class="cs2__p"><p class="lede">A small first run, made for class, for dinner and everything in between. More when it's ready.</p></div>
       <div class="teasers">
         <figure>${tag(true)}<img src="img/e/c-back.jpg" alt="The reflective flowhouse wordmark at the center back"><figcaption>The mark</figcaption></figure>
         <figure>${tag()}<img src="img/e/c-flats.jpg" alt="Capri leggings and ballet flats"><figcaption>Ballet</figcaption></figure>
-        <figure class="veil"><img src="img/e/c-hero-tall.jpg" alt="Hidden look"><figcaption>Revealed ${fmtDate(D.reveal, { month: 'short', day: 'numeric' })}</figcaption></figure>
-        <figure class="veil"><img src="img/e/c-sun-close.jpg" alt="Hidden look"><figcaption>Revealed ${fmtDate(D.reveal, { month: 'short', day: 'numeric' })}</figcaption></figure>
+        <figure class="veil"><img src="img/e/c-hero-tall.jpg" alt="Hidden look"><figcaption>Not yet</figcaption></figure>
+        <figure class="veil"><img src="img/e/c-sun-close.jpg" alt="Hidden look"><figcaption>Not yet</figcaption></figure>
       </div>
-      <div class="dates">${[['Coming soon', 'Feb 1'], ['Waitlist', 'Feb 8'], ['Reveal', 'Feb 12'], ['Member presale', 'Feb 19'], ['Public presale', 'Feb 22'], ['Launch', 'Mar 5']].map(([l, d]) => `<div><b>${l}</b><span>${d}</span></div>`).join('')}</div>
     </section>`;
 
   /* --- presale --- */
