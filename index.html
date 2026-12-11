@@ -31,53 +31,8 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
   </defs>
 </svg>
-
-<a class="sr" href="#access">Skip to early access</a>
-
-<div class="bar" role="note"><span>Collection 001</span><span class="bar__mid">Not yet released</span><span>Early access only</span></div>
-
-<header class="hd" id="hd">
-  <button class="hd__menu" id="menuBtn" aria-expanded="false" aria-controls="panel"><i class="burger"></i><em>Menu</em></button>
-  <nav class="hd__nav" aria-label="Preview of future shop">
-    <button class="hd__link" data-panel aria-expanded="false" aria-controls="panel">Shop</button>
-    <a class="hd__link" href="#looks">Collection 001</a>
-    <a class="hd__link" href="#campaign">Campaign</a>
-  </nav>
-  <a class="hd__wm wm" href="#top" aria-label="FLWSPORT home">FLWSPORT</a>
-  <div class="hd__r">
-    <a class="hd__link hd__access" href="#access">Early access</a>
-    <button class="hd__link hd__bag" data-soon>Bag <span>0</span></button>
-  </div>
-</header>
-
-<div class="panel" id="panel" aria-label="Shop preview" hidden>
-  <div class="panel__in">
-    <ul class="panel__list">
-      <li><button data-soon>Bras</button></li><li><button data-soon>Tops</button></li><li><button data-soon>Leggings</button></li><li><button data-soon>Capris</button></li><li><button data-soon>Shorts</button></li><li><button data-soon>Sets</button></li><li><button data-soon>Layers</button></li>
-    </ul>
-    <div class="panel__icons" data-icons></div>
-    <figure class="panel__fig"><img src="img/c/look-03.jpg" alt="" loading="lazy"><figcaption><span>Look 003</span><span>Not yet released</span></figcaption></figure>
-  </div>
-  <p class="panel__note">The shop opens after early access.</p>
-</div>
-
 <main id="top">
-  <section class="hero hero--split" aria-label="Campaign">
-    <div class="hs">
-      <figure class="hs__a"><img src="img/c/split-portrait.jpg" alt="A model seated cross-legged in a Ballet pink ribbed halter top and Chrome leggings with the flowhouse logo" fetchpriority="high"></figure>
-      <figure class="hs__b"><img src="img/c/split-detail.jpg" alt="Side profile of Onyx high-waist leggings with contoured seams and the flowhouse logo on the waistband" fetchpriority="high"></figure>
-      <div class="hero__meta mono"><span>Campaign 001</span><span>Concept</span></div>
-    </div>
-    <div class="hb">
-      <h1 class="hero__h">A new form of movement.</h1>
-      <div class="hb__r">
-        <p>Movement, in its many forms.</p>
-        <a class="btn btn--ghost" href="#access">Request early access <svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="looks" id="looks" aria-label="Shop the look, coming soon">
+  <section class="looks looks--top" id="looks" aria-label="Shop the look, coming soon">
     <div class="looks__bg" aria-hidden="true"></div>
     <div class="looks__h">
       <div><p class="mono">Collection 001</p><h2>Shop the look</h2></div>
@@ -93,55 +48,27 @@
     </div>
   </section>
 
-  <section class="cc" id="campaign" aria-label="Cult Classics">
+  <section class="lb" aria-label="FLWSPORT">
+    <h1 class="lb__wm wm">FLWSPORT</h1>
+  </section>
+
+  <section class="cc" id="access" aria-label="Cult Classics, early access">
     <div class="cc__t rv">
       <p class="mono">Cult Classics · Collection 001</p>
       <h2>Something is<br>taking shape.</h2>
-      <a class="cc__go" href="#access">Sign up for more <svg><use href="#i-arrow"/></svg></a>
+      <form class="form form--dark" id="form" novalidate>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <div class="form__row"><input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required><button type="submit">Sign up for more</button></div>
+        <label class="form__chk"><input type="checkbox" name="member"> <span>I'm a Flowhouse member</span></label>
+      </form>
+      <div class="form__ok" id="ok" hidden><p>You're on the list.</p><span class="mono">We'll be in touch before anyone else hears.</span></div>
+      <p class="cc__note mono">A label by flowhouse · <a href="https://instagram.com/flwsportclub" target="_blank" rel="noopener">Instagram</a> · Imagery is conceptual</p>
     </div>
-    <figure class="cc__f rv"><img src="img/c/reclined.jpg" alt="A woman reclining on a blue-grey floor in a Bone halter tank and wide-leg capri" loading="lazy"><figcaption class="mono">Fig. 03 · Bone</figcaption></figure>
-  </section>
-
-  <section class="sh" id="shop" aria-label="Shop, coming soon">
-    <div class="sh__ban"><img src="img/c/shop-banner.jpg" alt="" loading="lazy"><span class="wm">FLWSPORT</span><span class="mono sh__tag">Shop · Opening after early access</span></div>
-    <div class="sh__icons" data-icons></div>
-    <div class="sh__split">
-      <ul class="sh__list" data-shlist>
-        <li><button data-soon data-img="img/c/studio-bone.jpg" data-cap="One-pieces" class="on">One-pieces</button></li>
-        <li><button data-soon data-img="img/c/strap.jpg" data-cap="Bras">Bras</button></li>
-        <li><button data-soon data-img="img/c/split-detail.jpg" data-cap="Leggings">Leggings</button></li>
-        <li><button data-soon data-img="img/c/reclined.jpg" data-cap="Capris">Capris</button></li>
-        <li><button data-soon data-img="img/c/look-01.jpg" data-cap="Sets">Sets</button></li>
-        <li><button data-soon data-img="img/c/look-04.jpg" data-cap="Tops">Tops</button></li>
-        <li><button data-soon data-img="img/c/look-02.jpg" data-cap="Shorts">Shorts</button></li>
-        <li><button data-soon data-img="img/c/look-03.jpg" data-cap="Layers">Layers</button></li>
-      </ul>
-      <figure class="sh__fig"><span class="sh__cap" data-shcap>One-pieces</span><img src="img/c/studio-bone.jpg" alt="" data-shimg loading="lazy"><figcaption class="mono"><span>Collection 001</span><span>Not yet released</span></figcaption></figure>
-    </div>
-  </section>
-
-  <section class="access" id="access" aria-label="Early access">
-    <p class="mono">Early access</p>
-    <h2>Get dressed.<br>Get moving.</h2>
-    <p class="access__sub">The first collection. Coming 2027.</p>
-    <form class="form" id="form" novalidate>
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <div class="form__row"><input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required><button type="submit">Request access</button></div>
-      <label class="form__chk"><input type="checkbox" name="member"> <span>I'm a Flowhouse member</span></label>
-      <p class="form__fine mono">Launch news only. Unsubscribe anytime.</p>
-    </form>
-    <div class="form__ok" id="ok" hidden><p>You're on the list.</p><span class="mono">We'll be in touch before anyone else hears.</span></div>
+    <figure class="cc__f rv"><img src="img/c/reclined.jpg" alt="A woman reclining on a blue-grey floor in a Bone halter tank and wide-leg capri" loading="lazy"><figcaption class="mono">Fig. 01 · Bone</figcaption></figure>
   </section>
 </main>
 
-<footer class="ft">
-  <div class="ft__wm wm" aria-hidden="true">FLWSPORT</div>
-  <div class="ft__row">
-    <span class="ft__by">A label by <img src="img/flowhouse-logo.png" alt="flowhouse"></span>
-    <nav class="mono"><a href="https://instagram.com/flwsportclub" target="_blank" rel="noopener">Instagram</a><a href="https://flowhouserb.com" target="_blank" rel="noopener">Flowhouse ↗</a><span>© 2026 FLWSPORT</span></nav>
-  </div>
-  <p class="ft__note mono">Campaign imagery is conceptual. The final collection may differ.</p>
-</footer>
+
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

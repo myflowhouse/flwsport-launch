@@ -10,7 +10,7 @@
   });
 
   /* shop list: swap the image on hover / focus */
-  const shImg = $('[data-shimg]'), shCap = $('[data-shcap]');
+  const shImg = $('[data-shimg]'), shCap = $('[data-shcap]'); if (shImg)
   $$('[data-shlist] button').forEach(b => {
     new Image().src = b.dataset.img;
     const go = () => { $$('[data-shlist] button').forEach(x => x.classList.toggle('on', x === b)); shImg.src = b.dataset.img; shCap.textContent = b.dataset.cap; };
@@ -18,7 +18,7 @@
   });
 
   /* fit the oversized wordmarks edge to edge */
-  const fit = () => $$('.hero__wm, .ft__wm').forEach(el => {
+  const fit = () => $$('.hero__wm, .ft__wm, .lb__wm').forEach(el => {
     el.style.fontSize = '100px';
     const r = document.createRange(); r.selectNodeContents(el);
     const w = r.getBoundingClientRect().width, cs = getComputedStyle(el.parentElement);
@@ -38,21 +38,6 @@
   });
   toast.addEventListener('click', e => { if (e.target.closest('[data-close]')) { toast.classList.remove('on'); closePanel(); } });
 
-  /* shop preview panel */
-  const panel = $('#panel'), hd = $('#hd'), openers = $$('[data-panel], #menuBtn');
-  const setTop = () => panel.style.top = Math.max(0, hd.getBoundingClientRect().bottom) + 'px';
-  function openPanel() { setTop(); panel.hidden = false; openers.forEach(o => o.setAttribute('aria-expanded', 'true')); }
-  function closePanel() { panel.hidden = true; openers.forEach(o => o.setAttribute('aria-expanded', 'false')); }
-  openers.forEach(o => o.addEventListener('click', () => panel.hidden ? openPanel() : closePanel()));
-  const navShop = $('[data-panel]');
-  if (matchMedia('(hover: hover)').matches) {
-    let ht;
-    [navShop, panel].forEach(el => { el.addEventListener('mouseenter', () => { clearTimeout(ht); openPanel(); }); el.addEventListener('mouseleave', () => { ht = setTimeout(closePanel, 220); }); });
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', closePanel));
-  addEventListener('scroll', () => { if (!panel.hidden) setTop(); }, { passive: true });
-
   /* reveal on scroll */
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach(el => io.observe(el));
@@ -68,6 +53,14 @@
   addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; tr.classList.add('drag'); } tr.scrollLeft = sl - dx; });
   addEventListener('pointerup', () => { if (!down) return; down = false; tr.classList.remove('drag'); });
   tr.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  /* auto-slide: starts right away, pauses on hover/touch, loops back */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let auto, paused = false;
+  const tick = () => { if (paused || document.hidden) return; const max = tr.scrollWidth - tr.clientWidth - 4; tr.scrollTo({ left: tr.scrollLeft >= max ? 0 : tr.scrollLeft + step(), behavior: 'smooth' }); };
+  if (!reduce) auto = setInterval(tick, 2800);
+  ['mouseenter', 'pointerdown', 'focusin'].forEach(ev => tr.addEventListener(ev, () => paused = true));
+  tr.addEventListener('mouseleave', () => paused = false);
+  tr.addEventListener('touchend', () => setTimeout(() => paused = false, 4000), { passive: true });
   tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') tr.scrollBy({ left: step(), behavior: 'smooth' }); if (e.key === 'ArrowLeft') tr.scrollBy({ left: -step(), behavior: 'smooth' }); });
 
   /* early access form */

@@ -290,3 +290,18 @@ figcaption.mono { margin-top: 10px; color: var(--mute); }
   .hb .hero__h { font-size: 40px; }
 }
 @media (max-width: 760px) { .hero--split .hero__meta { display: none; } }
+
+/* trimmed launch page */
+.looks--top { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.lb { background: #fff; padding: clamp(60px, 9vw, 140px) var(--pad); display: grid; place-items: center; }
+.lb__wm { margin: 0; color: var(--onyx); line-height: .9; white-space: nowrap; font-weight: 600; }
+.form--dark { margin-top: 6px; width: min(460px, 100%); }
+.form--dark .form__row { border-color: rgba(244,242,238,.6); }
+.form--dark .form__row input { color: var(--bone); }
+.form--dark .form__row input::placeholder { color: rgba(244,242,238,.5); }
+.form--dark .form__row button { color: var(--bone); }
+.form--dark .form__chk { justify-content: flex-start; color: rgba(244,242,238,.7); }
+.form--dark .form__chk input { accent-color: var(--bone); }
+.cc .form__ok p { color: var(--bone); } .cc .form__ok .mono { color: rgba(244,242,238,.6); }
+.cc__note { margin: 14px 0 0; color: rgba(244,242,238,.45); }
+.cc__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
