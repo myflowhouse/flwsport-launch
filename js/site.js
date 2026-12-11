@@ -9,6 +9,14 @@
     el.innerHTML = ICONS.map(([k, l]) => `<button class="ic" data-soon><svg aria-hidden="true"><use href="#i-${k}"/></svg><span><b>${l}</b><i>Coming soon</i></span></button>`).join('');
   });
 
+  /* shop list: swap the image on hover / focus */
+  const shImg = $('[data-shimg]'), shCap = $('[data-shcap]');
+  $$('[data-shlist] button').forEach(b => {
+    new Image().src = b.dataset.img;
+    const go = () => { $$('[data-shlist] button').forEach(x => x.classList.toggle('on', x === b)); shImg.src = b.dataset.img; shCap.textContent = b.dataset.cap; };
+    b.addEventListener('mouseenter', go); b.addEventListener('focus', go);
+  });
+
   /* fit the oversized wordmarks edge to edge */
   const fit = () => $$('.hero__wm, .ft__wm').forEach(el => {
     el.style.fontSize = '100px';
